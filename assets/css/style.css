@@ -446,10 +446,9 @@ a.contact-card:hover { border-color: rgba(154,108,247,.5); transform: translateX
 .reveal.from-right { transform: translateX(50px); }
 .reveal.zoom { transform: scale(.92); }
 .reveal.in { opacity: 1; transform: none; }
-.clip-reveal { clip-path: inset(0 0 100% 0 round var(--radius)); transition: clip-path 1.4s var(--ease); }
-.clip-reveal.in { clip-path: inset(0 0 0 0 round var(--radius)); }
-.clip-reveal img { transform: scale(1.25); transition: transform 1.8s var(--ease); }
-.clip-reveal.in img { transform: scale(1); }
+/* Das Bild wird enthüllt, nicht der Rahmen – sonst erkennt der Scroll-Beobachter den Rahmen nie */
+.clip-reveal img { clip-path: inset(0 0 100% 0); transform: scale(1.25); transition: clip-path 1.4s var(--ease), transform 1.8s var(--ease); }
+.clip-reveal.in img { clip-path: inset(0 0 0 0); transform: scale(1); }
 
 /* Seitenübergänge */
 @view-transition { navigation: auto; }
@@ -510,7 +509,7 @@ body.leaving .page-curtain { opacity: 1; transition-duration: .3s; }
 /* Weniger Bewegung, wenn im System eingestellt */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  .reveal, .clip-reveal { opacity: 1; transform: none; clip-path: none; }
-  .clip-reveal img { transform: none; }
+  .reveal, .clip-reveal { opacity: 1; transform: none; }
+  .clip-reveal img { transform: none; clip-path: none; }
   .hero h1 .line > span { transform: none; }
 }
