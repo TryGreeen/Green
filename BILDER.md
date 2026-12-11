@@ -1,6 +1,6 @@
 # Bilder für die THINK-3D-Website
 
-Platzhalter liegen in `assets/img/placeholder/`, bereits erzeugte 3D-Bilder in `assets/img/bilder/` (können ebenfalls durch Fotos ersetzt werden). Jeder Platzhalter zeigt schon Motiv, Maße und Stil.
+Alle Bilder liegen als Platzhalter in `assets/img/placeholder/`. Jeder Platzhalter zeigt schon Motiv, Maße und Stil.
 
 ## So tauschst du ein Bild aus
 1. Foto machen (Motiv siehe Tabelle) und auf die angegebene Größe zuschneiden (Seitenverhältnis ist wichtiger als die exakte Pixelzahl).
