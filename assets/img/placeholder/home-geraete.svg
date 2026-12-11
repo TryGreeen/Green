@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Geräte-Park">
+<defs>
+ <radialGradient id="b" cx="0.05429738658929141" cy="0.09495954443209431" r=".75"><stop offset="0" stop-color="#3a33e6" stop-opacity=".75"/><stop offset="1" stop-color="#3a33e6" stop-opacity="0"/></radialGradient>
+ <radialGradient id="p" cx="0.7374930765427599" cy="0.8077389230539701" r=".65"><stop offset="0" stop-color="#d63fd6" stop-opacity=".55"/><stop offset="1" stop-color="#d63fd6" stop-opacity="0"/></radialGradient>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e6af5"/><stop offset=".5" stop-color="#9a6cf7"/><stop offset="1" stop-color="#f06ef0"/></linearGradient>
+ <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#06060c" stop-opacity="0"/><stop offset="1" stop-color="#06060c" stop-opacity=".92"/></linearGradient>
+ <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="900" fill="#0a0a14"/>
+<rect width="1600" height="900" fill="url(#b)"/>
+<rect width="1600" height="900" fill="url(#p)"/>
+<g stroke="#6e6af5" stroke-opacity=".28" stroke-width="1"><line x1="128.0" y1="594.0" x2="-2784.0" y2="900.0"/><line x1="176.0" y1="594.0" x2="-2528.0" y2="900.0"/><line x1="224.0" y1="594.0" x2="-2272.0" y2="900.0"/><line x1="272.0" y1="594.0" x2="-2016.0" y2="900.0"/><line x1="320.0" y1="594.0" x2="-1760.0" y2="900.0"/><line x1="368.0" y1="594.0" x2="-1504.0" y2="900.0"/><line x1="416.0" y1="594.0" x2="-1248.0" y2="900.0"/><line x1="464.0" y1="594.0" x2="-992.0" y2="900.0"/><line x1="512.0" y1="594.0" x2="-736.0" y2="900.0"/><line x1="560.0" y1="594.0" x2="-480.0" y2="900.0"/><line x1="608.0" y1="594.0" x2="-224.0" y2="900.0"/><line x1="656.0" y1="594.0" x2="32.0" y2="900.0"/><line x1="704.0" y1="594.0" x2="288.0" y2="900.0"/><line x1="752.0" y1="594.0" x2="544.0" y2="900.0"/><line x1="800.0" y1="594.0" x2="800.0" y2="900.0"/><line x1="848.0" y1="594.0" x2="1056.0" y2="900.0"/><line x1="896.0" y1="594.0" x2="1312.0" y2="900.0"/><line x1="944.0" y1="594.0" x2="1568.0" y2="900.0"/><line x1="992.0" y1="594.0" x2="1824.0" y2="900.0"/><line x1="1040.0" y1="594.0" x2="2080.0" y2="900.0"/><line x1="1088.0" y1="594.0" x2="2336.0" y2="900.0"/><line x1="1136.0" y1="594.0" x2="2592.0" y2="900.0"/><line x1="1184.0" y1="594.0" x2="2848.0" y2="900.0"/><line x1="1232.0" y1="594.0" x2="3104.0" y2="900.0"/><line x1="1280.0" y1="594.0" x2="3360.0" y2="900.0"/><line x1="1328.0" y1="594.0" x2="3616.0" y2="900.0"/><line x1="1376.0" y1="594.0" x2="3872.0" y2="900.0"/><line x1="1424.0" y1="594.0" x2="4128.0" y2="900.0"/><line x1="1472.0" y1="594.0" x2="4384.0" y2="900.0"/><line x1="0" y1="601.2" x2="1600" y2="601.2"/><line x1="0" y1="619.2" x2="1600" y2="619.2"/><line x1="0" y1="646.4" x2="1600" y2="646.4"/><line x1="0" y1="681.9" x2="1600" y2="681.9"/><line x1="0" y1="725.3" x2="1600" y2="725.3"/><line x1="0" y1="776.3" x2="1600" y2="776.3"/><line x1="0" y1="834.6" x2="1600" y2="834.6"/><line x1="0" y1="900.0" x2="1600" y2="900.0"/></g>
+<g transform="translate(611.0 207.0) scale(3.7800)" fill="none" stroke="url(#g)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"><rect x="8" y="50" width="84" height="8"/><line x1="16" y1="58" x2="16" y2="92"/><line x1="84" y1="58" x2="84" y2="92"/><rect x="20" y="22" width="26" height="28" rx="2"/><path d="M58 50 V30 h18 v20"/><circle cx="67" cy="22" r="5"/></g>
+<rect width="1600" height="900" fill="url(#fade)"/>
+<rect x="18" y="18" width="1564" height="864" rx="27" fill="none" stroke="#fff" stroke-opacity=".14" stroke-dasharray="10 10"/>
+<g font-family="Space Grotesk, Inter, Segoe UI, Arial, sans-serif">
+ <rect x="54" y="54" width="528" height="77" rx="38" fill="#000" fill-opacity=".45" stroke="#f06ef0" stroke-opacity=".6"/>
+ <text x="86" y="106" font-size="32" letter-spacing="2" fill="#f5c6f5">PLATZHALTER · 1600×900</text>
+ <text x="54" y="700" font-size="59" font-weight="700" fill="#fff">Geräte-Park</text>
+ <text y="757" font-size="40" fill="#b9b9d4"><tspan x="54" dy="0">Weitwinkel: alle Drucker/Geräte in Reihe, Status-LEDs an, dunkel</tspan><tspan x="54" dy="55">ausgeleuchtet</tspan></text>
+</g>
+</svg>
