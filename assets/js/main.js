@@ -1,7 +1,9 @@
 /* THINK 3D – Interaktionen & Animationen (ohne externe Bibliotheken) */
 (() => {
   const body = document.body;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Animationen laufen auch bei „Bewegung reduzieren“ (z. B. Energiesparmodus); nur Parallax wird dort abgeschaltet
+  const reduced = false;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(pointer: fine)").matches;
 
   /* ---------- Seiten-Vorhang / Übergänge ---------- */
@@ -125,7 +127,7 @@
 
   /* ---------- Parallax für markierte Bilder ---------- */
   const parallax = [...document.querySelectorAll("[data-parallax]")];
-  if (parallax.length && !reduced) {
+  if (parallax.length && !calm) {
     const run = () => {
       parallax.forEach((el) => {
         const r = el.parentElement.getBoundingClientRect();
