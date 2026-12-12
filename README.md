@@ -21,5 +21,5 @@ Statische Website (HTML, CSS, JavaScript) – kein Build-Schritt, keine externen
 - `assets/fonts/` – lokal eingebundene Schriften (Space Grotesk, Inter; SIL Open Font License)
 
 ## Vor dem Livegang
-- Im Impressum und in der Datenschutzerklärung die rosa markierten Stellen `[...]` ausfüllen (Inhabername, Hosting-Anbieter).
+- In der Datenschutzerklärung den rosa markierten Hosting-Anbieter ausfüllen.
 - Platzhalter-Bilder durch echte Fotos ersetzen (`BILDER.md`).
