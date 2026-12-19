@@ -498,12 +498,112 @@ body.leaving .page-curtain { opacity: 1; transition-duration: .3s; }
   .scroll-hint { display: none; }
 }
 @media (max-width: 600px) {
-  .features, .steps, .form-row, .footer-grid { grid-template-columns: 1fr; }
-  .gallery { grid-template-columns: 1fr; }
-  .gallery figure.wide { grid-column: auto; aspect-ratio: 1; }
+  .form-row { grid-template-columns: 1fr; }
   .gallery figcaption { transform: none; opacity: 1; }
   .brand img.brand-word { height: 18px; }
   .hero-actions .btn { flex: 1 1 100%; }
+}
+
+/* ---------- Kompakte Handy-Ansicht ---------- */
+@media (max-width: 600px) {
+  body { font-size: .98rem; line-height: 1.6; }
+  .container { width: min(100% - 2rem, var(--max)); }
+  h1 { font-size: clamp(2.1rem, 10vw, 2.6rem); }
+  h2 { font-size: clamp(1.55rem, 7vw, 1.9rem); }
+  h3 { font-size: 1.1rem; }
+  .lead { font-size: 1rem; }
+  .eyebrow { font-size: .68rem; letter-spacing: .16em; margin-bottom: .9rem; }
+  .section { padding: 3.6rem 0; }
+  .section--tight { padding: 2.4rem 0; }
+  .section-head { margin-bottom: 1.8rem; }
+  .btn { padding: .8rem 1.25rem; font-size: .92rem; }
+
+  /* Hero */
+  .hero { min-height: auto; padding: calc(var(--header-h) + 1rem) 0 3rem; }
+  .hero-grid { gap: 1rem; }
+  .tess-stage { width: min(58%, 230px); margin-bottom: 0; }
+  .cube--outer { --s: 130px; } .cube--inner { --s: 58px; }
+  .face { border-width: 5px; } .cube--inner .face { border-width: 4px; }
+  .hero-actions { margin-top: 1.4rem; gap: .6rem; }
+  .page-hero { padding: calc(var(--header-h) + 2rem) 0 2.2rem; }
+  .page-hero h1 { max-width: none; }
+  .page-hero .lead { margin-top: .8rem; }
+  .page-hero-grid { gap: 1.6rem; }
+  .breadcrumbs { margin-bottom: .9rem; font-size: .8rem; }
+
+  /* Laufband */
+  .marquee { padding: .9rem 0; }
+  .marquee-track, .marquee span { gap: 1.6rem; }
+  .marquee span { font-size: 1.15rem; }
+  .marquee span::after { width: 8px; height: 8px; }
+
+  /* Karten & Kacheln */
+  .cards { gap: 1rem; }
+  .card-media { aspect-ratio: 16 / 9; }
+  .card-body { padding: 1.1rem 1.2rem 1.3rem; }
+  .card-body p { font-size: .93rem; margin-bottom: .6rem; }
+  .card-num { margin-bottom: .4rem; }
+  .features { grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .feature { padding: 1.05rem; border-radius: 16px; }
+  .feature:hover { transform: none; }
+  .icon { width: 38px; height: 38px; border-radius: 11px; margin-bottom: .7rem; }
+  .icon svg { width: 20px; height: 20px; }
+  .feature h3 { font-size: .98rem; margin-bottom: .3em; }
+  .feature p { font-size: .85rem; line-height: 1.5; }
+
+  /* Bild + Text */
+  .split { gap: 1.6rem; }
+  .media-frame { aspect-ratio: 4 / 3 !important; }
+  .media-badge { left: .8rem; bottom: .8rem; padding: .55rem .8rem; font-size: .8rem; }
+  .media-badge b { font-size: 1.05rem; }
+  .check-list { gap: .6rem; margin: 1.1rem 0 1.4rem; font-size: .95rem; }
+
+  /* Ablauf */
+  .steps { grid-template-columns: 1fr 1fr; gap: 1.6rem 1rem; }
+  .step { padding-top: 3.6rem; }
+  .step::before { width: 46px; height: 46px; font-size: .95rem; }
+  .step h3 { font-size: 1.02rem; }
+  .step p { font-size: .88rem; line-height: 1.5; }
+
+  /* Galerie */
+  .gallery { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .gallery figure, .gallery figure.wide { aspect-ratio: 1; grid-column: auto; border-radius: 12px; }
+  .gallery figcaption { padding: 1.6rem .7rem .6rem; font-size: .85rem; }
+  .gallery figcaption small { font-size: .74rem; }
+
+  /* Sonstiges */
+  .statement { font-size: 1.55rem; }
+  .chip { padding: .38rem .8rem; font-size: .82rem; }
+  .chips { gap: .45rem; }
+  .spec, .problem { padding: 1.2rem; }
+  .problem h3 { font-size: 1.02rem; }
+  .problem p, .problem .solution { font-size: .9rem; }
+  .problem .solution { margin-top: .8rem; padding-top: .8rem; }
+  .problem-grid, .spec-grid { gap: .8rem; }
+  .faq summary { padding: 1rem 1.1rem; font-size: .98rem; }
+  .faq .answer { padding: 0 1.1rem 1rem; font-size: .93rem; }
+  .cta { padding: 2rem 1.3rem; gap: 1.2rem; border-radius: 20px; }
+  .cta h2 { font-size: 1.5rem; }
+  .cta p { font-size: .93rem; }
+  .cta::after { width: 150px; height: 150px; right: -50px; top: -50px; }
+
+  /* Kontakt */
+  .contact-card { padding: .9rem 1rem; gap: .8rem; }
+  .contact-card span { font-size: .93rem; }
+  .form { padding: 1.2rem; gap: .8rem; }
+
+  /* Rechtstexte */
+  .legal h2 { font-size: 1.25rem; margin-top: 2rem; }
+  .legal p, .legal li { font-size: .93rem; }
+
+  /* Footer */
+  .site-footer { padding: 3rem 0 1.5rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 1.8rem 1rem; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-brand img { width: 120px; }
+  .site-footer li a, .site-footer li span { font-size: .88rem; }
+  .footer-bottom { margin-top: 2rem; font-size: .8rem; flex-direction: column; }
+  .to-top { width: 42px; height: 42px; right: 1rem; bottom: 1rem; }
 }
 
 /* Weniger Bewegung, wenn im System eingestellt (z. B. Energiesparmodus am Handy):
