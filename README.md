@@ -22,3 +22,12 @@ Statische Website (HTML, CSS, JavaScript) – kein Build-Schritt, keine externen
 
 ## Vor dem Livegang
 - Platzhalter-Bilder durch echte Fotos ersetzen (`BILDER.md`).
+
+## Kontaktformular (mit Dateianhängen)
+Das Formular schickt Anfragen samt Anhängen über `kontakt.php` per E-Mail an **think3dshop@gmail.com** (Empfänger oben in `kontakt.php` änderbar).
+- Läuft auf jedem Webhosting mit PHP, z. B. IONOS. Einfach alle Dateien inkl. `kontakt.php` hochladen.
+- Erlaubt: bis 5 Dateien, max. 10 MB pro Datei, 20 MB gesamt (Bilder, PDF, STL, 3MF, STEP, OBJ, SVG, DXF, ZIP …).
+- Absender der Mails ist `website@<deine-domain>`, „Antworten“ geht direkt an den Kunden.
+- Spam-Schutz: verstecktes Feld + Mindestzeit. Auf dem Server wird nichts gespeichert.
+- Tipp: Nach dem Hochladen einmal selbst eine Test-Anfrage mit Anhang schicken und im Gmail-Spam-Ordner nachsehen. Landet sie dort, in IONOS ein Postfach `website@deine-domain` anlegen.
+- In der Netlify-Vorschau und der Claude-Vorschau funktioniert der Versand nicht (dort läuft kein PHP).

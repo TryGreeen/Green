@@ -62,7 +62,10 @@
       <div class="contact-card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><small>Termine</small><span>Beratung und Abholung nach Vereinbarung</span></div></div>
       <div class="media-frame clip-reveal" style="aspect-ratio:4/3;margin-top:.4rem"><img src="assets/img/placeholder/kontakt-werkstatt.svg" alt="Die Werkstatt von THINK 3D" width="1200" height="900" loading="lazy"></div>
     </div>
-    <form class="form reveal from-right" id="contact-form" data-to="think3dshop@gmail.com" novalidate>
+    <span id="anfrage" class="anchor"></span>
+    <form class="form reveal from-right" id="contact-form" action="kontakt.php" method="post" enctype="multipart/form-data" data-to="think3dshop@gmail.com" novalidate>
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="t" value="">
       <h2 style="font-size:1.6rem;margin:0">Anfrage senden</h2>
       <div class="form-row">
         <div class="field"><input id="f-name" name="name" type="text" placeholder=" " required autocomplete="name"><label for="f-name">Name *</label></div>
@@ -75,9 +78,14 @@
         </select><label for="f-art">Worum geht es?</label></div>
       </div>
       <div class="field"><textarea id="f-msg" name="nachricht" placeholder=" " required></textarea><label for="f-msg">Ihre Nachricht *</label></div>
-      <label class="consent"><input type="checkbox" required> <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. *</span></label>
+      <div class="file-drop" id="file-drop">
+        <input id="f-files" name="dateien[]" type="file" multiple accept=".jpg,.jpeg,.png,.gif,.webp,.heic,.pdf,.svg,.dxf,.ai,.eps,.stl,.obj,.3mf,.step,.stp,.zip,.txt">
+        <label for="f-files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg><span><b>Dateien anhängen</b> (optional)<small>Fotos, Skizzen, PDF, STL, 3MF, STEP … bis 5 Dateien, max. 10 MB pro Datei</small></span></label>
+        <ul class="file-list" aria-live="polite"></ul>
+      </div>
+      <label class="consent"><input type="checkbox" name="einwilligung" value="ja" required> <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. *</span></label>
       <button class="btn btn-primary" type="submit">Anfrage senden <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <p class="form-note">Das Formular öffnet Ihr E-Mail-Programm mit einer vorausgefüllten Nachricht. Dateien können Sie dort direkt anhängen.</p>
+      <p class="form-note">Ihre Anfrage wird mit den Dateien direkt per E-Mail an mich geschickt.</p>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>

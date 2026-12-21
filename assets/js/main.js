@@ -164,23 +164,70 @@
 
   /* ---------- Kontaktformular → E-Mail-Programm ---------- */
   const form = document.querySelector("#contact-form");
-  form?.addEventListener("submit", (e) => {
-    e.preventDefault();
+  if (form) {
     const status = form.querySelector(".form-status");
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    const d = new FormData(form);
-    const subject = `Anfrage: ${d.get("leistung")} – ${d.get("name")}`;
-    const text = [
-      `Name: ${d.get("name")}`,
-      `E-Mail: ${d.get("email")}`,
-      d.get("telefon") ? `Telefon: ${d.get("telefon")}` : null,
-      `Leistung: ${d.get("leistung")}`,
-      "",
-      d.get("nachricht"),
-    ].filter((l) => l !== null).join("\n");
-    location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-    if (status) status.textContent = "Ihr E-Mail-Programm öffnet sich – bitte dort nur noch auf „Senden“ klicken.";
-  });
+    const input = form.querySelector('input[type="file"]');
+    const list = form.querySelector(".file-list");
+    const drop = form.querySelector(".file-drop");
+    const MAX_FILES = 5, MAX_FILE = 10 * 1024 * 1024, MAX_TOTAL = 20 * 1024 * 1024;
+    let files = [];
+    const say = (text, ok = false) => { if (status) { status.textContent = text; status.classList.toggle("ok", ok); } };
+    const mb = (n) => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1048576).toFixed(1).replace(".", ",") + " MB";
+    const render = () => {
+      if (!list) return;
+      list.innerHTML = "";
+      files.forEach((f, i) => {
+        const li = document.createElement("li");
+        const name = document.createElement("span");
+        name.textContent = `${f.name} (${mb(f.size)})`;
+        const del = document.createElement("button");
+        del.type = "button"; del.textContent = "×"; del.setAttribute("aria-label", `${f.name} entfernen`);
+        del.addEventListener("click", () => { files.splice(i, 1); render(); });
+        li.append(name, del); list.append(li);
+      });
+    };
+    const add = (picked) => {
+      say("");
+      for (const f of picked) {
+        if (files.length >= MAX_FILES) { say(`Bitte höchstens ${MAX_FILES} Dateien anhängen.`); break; }
+        if (f.size > MAX_FILE) { say(`„${f.name}“ ist zu groß (max. 10 MB pro Datei).`); continue; }
+        if (files.reduce((s, x) => s + x.size, 0) + f.size > MAX_TOTAL) { say("Die Dateien sind zusammen zu groß (max. 20 MB)."); break; }
+        if (!files.some((x) => x.name === f.name && x.size === f.size)) files.push(f);
+      }
+      render();
+    };
+    input?.addEventListener("change", () => { add([...input.files]); input.value = ""; });
+    ["dragenter", "dragover"].forEach((t) => drop?.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("drag"); }));
+    ["dragleave", "drop"].forEach((t) => drop?.addEventListener(t, () => drop.classList.remove("drag")));
+    drop?.addEventListener("drop", (e) => { e.preventDefault(); add([...e.dataTransfer.files]); });
+
+    const t = form.querySelector('input[name="t"]');
+    if (t) t.value = Date.now();
+    const params = new URLSearchParams(location.search);
+    if (params.get("gesendet")) say("Danke! Ihre Anfrage ist angekommen. Ich melde mich schnellstmöglich.", true);
+    if (params.get("fehler")) say(params.get("fehler"));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const d = new FormData(form);
+      d.delete("dateien[]");
+      files.forEach((f) => d.append("dateien[]", f, f.name));
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      say("Wird gesendet …", true);
+      try {
+        const res = await fetch(form.action, { method: "POST", body: d, headers: { Accept: "application/json" } });
+        const data = await res.json();
+        say(data.message, data.ok);
+        if (data.ok) { form.reset(); files = []; render(); if (t) t.value = Date.now(); }
+      } catch {
+        say(`Der Versand hat gerade nicht geklappt. Bitte schreiben Sie direkt an ${form.dataset.to}.`);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
 
   /* ---------- Jahr im Footer ---------- */
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
