@@ -1,7 +1,7 @@
 <?php
 /*
  * THINK 3D – Router für den eingebauten PHP-Webserver (z. B. auf HomeDroid).
- * Start:  php -S 0.0.0.0:8080 router.php
+ * Start:  php -S 0.0.0.0:8080 router.php   (auf HomeDroid: php84)
  * Übernimmt die Aufgaben der .htaccess, die nur Apache liest:
  * Umleitung auf www, interne Dateien sperren, eigene 404-Seite,
  * Sicherheits- und Cache-Header.
