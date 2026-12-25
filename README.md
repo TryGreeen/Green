@@ -37,3 +37,10 @@ Das Formular schickt Anfragen samt Anhängen über `kontakt.php` per E-Mail an *
 - Voraussetzung: Das kostenlose SSL-Zertifikat für die Domain ist bei IONOS aktiv (sonst die https-Umleitung in `.htaccess` auskommentieren).
 - Hinweis: Dateien, deren Name mit einem Punkt beginnt (`.htaccess`), sind in Windows/FTP-Programmen manchmal ausgeblendet – beim Hochladen mitnehmen.
 - Domain ist `www.think3d.info`: Vorschaubild (`og:image`), `og:url`, `canonical`, `sitemap.xml` und `robots.txt` zeigen darauf. `.htaccess` leitet `think3d.info` (ohne www) auf `https://www.think3d.info` um.
+
+## Hosting auf HomeDroid (ab V1.8)
+
+- Die Seite läuft als PHP-App auf HomeDroid (Android-Handy als Server), öffentlich über einen Cloudflare-Tunnel. Schritt-für-Schritt: `Anleitung-HomeDroid.md` (auf Odin).
+- Start: `php -d upload_max_filesize=10M -d post_max_size=22M -d max_file_uploads=5 -S 0.0.0.0:$PORT router.php`
+- `router.php` ersetzt die `.htaccess` (die nur Apache liest): Umleitung think3d.info → www, sperrt interne Dateien, eigene 404-Seite, Sicherheits- und Cache-Header. https macht Cloudflare.
+- Kontaktformular: Ist die Umgebungsvariable `SMTP_PASS` gesetzt (Gmail-App-Passwort), geht die Mail per SMTP über smtp.gmail.com raus (`SMTP_USER`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE` optional). Ohne `SMTP_PASS` wird wie bisher PHP `mail()` benutzt. Das Passwort gehört nie ins Repo.

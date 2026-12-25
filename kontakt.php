@@ -1,8 +1,18 @@
 <?php
 /*
- * THINK 3D – Versand des Kontaktformulars (für Webhosting mit PHP, z. B. IONOS).
+ * THINK 3D – Versand des Kontaktformulars.
  * Schickt die Anfrage samt Dateianhängen per E-Mail an EMPFAENGER.
  * Es wird nichts auf dem Server gespeichert.
+ *
+ * Versandweg:
+ *  - Ist SMTP_PASS gesetzt (Umgebungsvariable), geht die Mail per SMTP raus,
+ *    z. B. über das Gmail-Konto mit einem App-Passwort (für HomeDroid).
+ *      SMTP_USER   Konto, Standard: EMPFAENGER
+ *      SMTP_PASS   App-Passwort (nie ins Repo schreiben!)
+ *      SMTP_HOST   Standard: smtp.gmail.com
+ *      SMTP_PORT   Standard: 465
+ *      SMTP_SECURE ssl (Standard), tls (STARTTLS) oder none (nur zum Testen)
+ *  - Sonst über PHP mail() (klassisches Webhosting).
  */
 
 const EMPFAENGER    = 'think3dshop@gmail.com';
@@ -101,6 +111,64 @@ foreach ($anhaenge as $a) {
 }
 $body .= "--$grenze--\r\n";
 
-$ok = mail(EMPFAENGER, '=?UTF-8?B?' . base64_encode($betreff) . '?=', $body, implode("\r\n", $header), '-f' . $absender);
+$smtpPass = (string)getenv('SMTP_PASS');
+if ($smtpPass !== '') {
+    $smtpUser = getenv('SMTP_USER') ?: EMPFAENGER;
+    // Gmail verlangt das eigene Konto als Absender
+    $header[0] = 'From: =?UTF-8?B?' . base64_encode('THINK 3D Website') . "?= <$smtpUser>";
+    $header[] = 'To: ' . EMPFAENGER;
+    $header[] = 'Subject: =?UTF-8?B?' . base64_encode($betreff) . '?=';
+    $header[] = 'Date: ' . date('r');
+    $header[] = 'Message-ID: <' . bin2hex(random_bytes(16)) . '@' . substr(strrchr($smtpUser, '@'), 1) . '>';
+    $ok = smtp_senden($smtpUser, $smtpPass, $smtpUser, EMPFAENGER, implode("\r\n", $header) . "\r\n\r\n" . $body);
+} else {
+    $ok = mail(EMPFAENGER, '=?UTF-8?B?' . base64_encode($betreff) . '?=', $body, implode("\r\n", $header), '-f' . $absender);
+}
 if (!$ok) antwort(false, 'Der Versand hat leider nicht geklappt. Bitte schreiben Sie direkt an ' . EMPFAENGER . '.', 500);
 antwort(true, 'Danke! Ihre Anfrage ist angekommen. Ich melde mich schnellstmöglich.');
+
+/* Kleiner SMTP-Client ohne Zusatzbibliothek (SSL/STARTTLS, AUTH LOGIN). */
+function smtp_senden(string $user, string $pass, string $von, string $an, string $mail): bool {
+    $host   = getenv('SMTP_HOST') ?: 'smtp.gmail.com';
+    $port   = (int)(getenv('SMTP_PORT') ?: 465);
+    $secure = strtolower(getenv('SMTP_SECURE') ?: 'ssl');
+    $ziel   = ($secure === 'ssl' ? 'ssl://' : 'tcp://') . $host . ':' . $port;
+    $ctx    = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
+    $s = @stream_socket_client($ziel, $errno, $errstr, 20, STREAM_CLIENT_CONNECT, $ctx);
+    if (!$s) { error_log("SMTP: Verbindung fehlgeschlagen: $errstr"); return false; }
+    stream_set_timeout($s, 30);
+    $lies = function () use ($s): string {
+        $antwort = '';
+        while (($zeile = fgets($s, 1024)) !== false) {
+            $antwort .= $zeile;
+            if (strlen($zeile) < 4 || $zeile[3] === ' ') break;
+        }
+        return $antwort;
+    };
+    $befehl = function (?string $cmd, array $codes) use ($s, $lies): bool {
+        if ($cmd !== null) fwrite($s, $cmd . "\r\n");
+        $a = $lies();
+        if (!in_array((int)substr($a, 0, 3), $codes, true)) {
+            error_log('SMTP: unerwartete Antwort: ' . trim($a));
+            return false;
+        }
+        return true;
+    };
+    $ego = 'EHLO ' . (gethostname() ?: 'localhost');
+    $ok = $befehl(null, [220]) && $befehl($ego, [250]);
+    if ($ok && $secure === 'tls') {
+        $ok = $befehl('STARTTLS', [220])
+           && stream_socket_enable_crypto($s, true, STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT | STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT)
+           && $befehl($ego, [250]);
+    }
+    if ($ok && $secure !== 'none') {
+        $ok = $befehl('AUTH LOGIN', [334]) && $befehl(base64_encode($user), [334]) && $befehl(base64_encode($pass), [235]);
+    }
+    // Zeilen, die mit einem Punkt beginnen, verdoppeln (SMTP-Regel)
+    $daten = preg_replace('/^\./m', '..', str_replace(["\r\n", "\n"], ["\n", "\r\n"], $mail));
+    $ok = $ok && $befehl("MAIL FROM:<$von>", [250]) && $befehl("RCPT TO:<$an>", [250, 251])
+              && $befehl('DATA', [354]) && $befehl($daten . "\r\n.", [250]);
+    @fwrite($s, "QUIT\r\n");
+    fclose($s);
+    return $ok;
+}
