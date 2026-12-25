@@ -6,6 +6,9 @@ ErrorDocument 404 /404.html
 # Immer verschlüsselt (https) aufrufen
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # think3d.info ohne www -> https://www.think3d.info
+  RewriteCond %{HTTP_HOST} ^think3d\.info$ [NC]
+  RewriteRule ^ https://www.think3d.info%{REQUEST_URI} [L,R=301]
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

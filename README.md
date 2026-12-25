@@ -36,4 +36,4 @@ Das Formular schickt Anfragen samt Anhängen über `kontakt.php` per E-Mail an *
 - `.htaccess` (wird bei IONOS automatisch genutzt): leitet immer auf https um, zeigt bei falschen Adressen die eigene Seite `404.html`, sperrt interne Dateien (README, BILDER.md, tools/), setzt Sicherheits-Header und sorgt für schnelleres Laden (Komprimierung, Browser-Cache).
 - Voraussetzung: Das kostenlose SSL-Zertifikat für die Domain ist bei IONOS aktiv (sonst die https-Umleitung in `.htaccess` auskommentieren).
 - Hinweis: Dateien, deren Name mit einem Punkt beginnt (`.htaccess`), sind in Windows/FTP-Programmen manchmal ausgeblendet – beim Hochladen mitnehmen.
-- Vorschaubild für WhatsApp/Facebook (`og:image`): Sobald die Domain feststeht, den Pfad in allen Seiten auf die volle Adresse ändern, z. B. `https://deine-domain.de/assets/img/brand/logo-schriftzug.png`.
+- Domain ist `www.think3d.info`: Vorschaubild (`og:image`), `og:url`, `canonical`, `sitemap.xml` und `robots.txt` zeigen darauf. `.htaccess` leitet `think3d.info` (ohne www) auf `https://www.think3d.info` um.
